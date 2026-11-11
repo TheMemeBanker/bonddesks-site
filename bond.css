@@ -1,24 +1,22 @@
-/* BOND Desks — rebrand v11 "KEYSTONE" (2026-10-26): keystone-arch mark, ledger-navy accent, masonry-course motif.
+/* BOND Desks — rebrand v12 "YIELD CURVE" (2026-11-11): yield-curve mark, curve-petrol accent, rising-slope motif.
    Components ride on the OTC design tokens in theirs.css. $OTC green + rate semantics untouched. */
 :root {
-  --bdg: #1b2f5e;        /* ledger navy — the bond desk's accent */
-  --bdg-hi: #2a4580;
+  --bdg: #0f5468;        /* curve petrol — the bond desk's accent */
+  --bdg-hi: #176d86;
   --bdg-ink: #ffffff;
   --bdg-soft: color-mix(in srgb, var(--bdg) 8%, var(--paper));
   --bdg-line: color-mix(in srgb, var(--bdg) 40%, var(--frame));
-  --bdg-mortar: color-mix(in srgb, var(--bdg) 55%, var(--frame)); /* joint colour */
-  /* two courses of running bond: blocks 10px, mortar 2px, second course offset half a block */
-  --bd-course: repeating-linear-gradient(90deg, var(--bdg) 0 10px, transparent 10px 12px);
-  --bd-shadow: 0 1px 2px rgba(10,16,40,.06), 0 10px 30px -14px rgba(10,16,40,.22);
+  /* the slope: a rule that rises in weight left to right, like yield along the term structure */
+  --bd-slope: linear-gradient(90deg, color-mix(in srgb, var(--bdg) 10%, transparent), var(--bdg));
+  --bd-shadow: 0 1px 2px rgba(8,30,38,.06), 0 10px 30px -14px rgba(8,30,38,.22);
 }
 [data-theme="dark"] {
-  --bdg: #a3b8e8;
-  --bdg-hi: #bccbf0;
-  --bdg-ink: #0d1733;
+  --bdg: #72cfe3;
+  --bdg-hi: #93dcec;
+  --bdg-ink: #062530;
   --bdg-soft: color-mix(in srgb, var(--bdg) 11%, var(--paper));
   --bdg-line: color-mix(in srgb, var(--bdg) 46%, var(--frame));
-  --bdg-mortar: color-mix(in srgb, var(--bdg) 60%, var(--frame));
-  --bd-course: repeating-linear-gradient(90deg, var(--bdg) 0 10px, transparent 10px 12px);
+  --bd-slope: linear-gradient(90deg, color-mix(in srgb, var(--bdg) 12%, transparent), var(--bdg));
   --bd-shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 36px -16px rgba(0,0,0,.6);
 }
 
@@ -26,13 +24,15 @@ html { scroll-behavior: smooth; }
 body { font-family: var(--font-mono); }
 .bd-shell { max-width: 1060px; margin: 0 auto; padding: 0 20px 40px; }
 
-/* header: the wordmark stands on a plinth — a navy baseline with two courses of stone above it */
+/* header: the wordmark sits on its own axis — a hairline baseline with a slope rising to the right */
 .bd-header { display: flex; align-items: center; gap: 14px; padding: 18px 0 14px; }
 .bd-brand { display: flex; flex-shrink: 0; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.bd-brand-logo { display: block; height: 26px; width: 26px; image-rendering: pixelated; }
-.bd-brand-word { position: relative; display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .07em; white-space: nowrap; padding: 2px 1px 7px; }
-.bd-brand-word::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--bdg); }
-.bd-brand-word::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 5px; background: var(--bd-course) 0 0 / auto 2px no-repeat, var(--bd-course) 6px 3px / auto 2px no-repeat; opacity: .9; }
+.bd-mark { display: block; color: var(--bdg); flex-shrink: 0; }
+.bd-brand-logo { height: 26px; width: 26px; }
+.bd-foot-logo { height: 22px; width: 22px; }
+.bd-brand-word { position: relative; display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .07em; white-space: nowrap; padding: 2px 1px 6px; }
+.bd-brand-word::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--bdg-line); }
+.bd-brand-word::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bd-slope); clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity: .9; }
 .bd-brand:hover .bd-brand-word::after { opacity: 1; }
 .bd-sibs { display: flex; align-items: center; gap: 6px; margin-left: 2px; flex-shrink: 0; }
 .bd-sib { border: 1px solid var(--frame); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 3px 9px; text-decoration: none; transition: background .15s ease, color .15s ease; }
@@ -44,7 +44,7 @@ body { font-family: var(--font-mono); }
 .bd-cta { flex-shrink: 0; border: 1px solid var(--bdg); border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 700; color: var(--bdg-ink); text-decoration: none; background: var(--bdg); transition: background .15s ease; }
 .bd-cta:hover { background: var(--bdg-hi); border-color: var(--bdg-hi); }
 
-/* program tape: solid course rules */
+/* program tape: hairline axis rules */
 .bd-rail { position: relative; overflow: hidden; border-top: 1px solid var(--bdg-line); border-bottom: 1px solid var(--bdg-line); margin: 0 -20px; padding: 7px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .bd-rail-track { display: flex; gap: 26px; width: max-content; animation: bdmarquee 55s linear infinite; will-change: transform; }
 .bd-rail:hover .bd-rail-track { animation-play-state: paused; }
@@ -63,9 +63,9 @@ body { font-family: var(--font-mono); }
 .bd-sub { margin-top: 16px; max-width: 62ch; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .bd-sub b { color: var(--ink); }
 
-/* the ledger strip: four figures, hairline dividers, no boxes; a course of stone along the top rule */
+/* the ledger strip: four figures, hairline dividers, no boxes; the top rule rises like the curve */
 .bd-ledger { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 34px; border-top: 1px solid var(--bdg-line); border-bottom: 1px solid var(--bdg-line); }
-.bd-ledger::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bd-course) 0 0 / auto 2px no-repeat, var(--bd-course) 6px 3px / auto 2px no-repeat; opacity: .7; pointer-events: none; }
+.bd-ledger::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--bd-slope); clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity: .85; pointer-events: none; }
 .bd-fig { padding: 18px 18px 16px; border-left: 1px solid var(--line); min-width: 0; }
 .bd-fig:first-child { border-left: 0; padding-left: 2px; }
 .bd-fig-n { display: block; font-size: 26px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; overflow-wrap: anywhere; }
@@ -74,20 +74,20 @@ body { font-family: var(--font-mono); }
 /* sections */
 .bd-section { margin-top: 72px; }
 .bd-sechead { position: relative; padding-left: 16px; }
-.bd-sechead::before { content: ""; position: absolute; left: 0; top: 2px; width: 8px; height: 14px; background: var(--bdg); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
+.bd-sechead::before { content: ""; position: absolute; left: 0; top: 4px; width: 9px; height: 12px; background: var(--bdg); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 .bd-h2 { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -.005em; }
-.bd-h2-mark { display: inline-block; vertical-align: -10px; height: 32px; width: 32px; margin-right: 8px; image-rendering: pixelated; }
+.bd-h2-mark { display: inline-block; vertical-align: -9px; height: 30px; width: 30px; margin-right: 8px; }
 .bd-subtle { margin-top: 6px; font-size: 11px; color: var(--muted); max-width: 64ch; line-height: 1.65; }
 .bd-lab { display: block; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--bdg) 70%, var(--muted)); margin-bottom: 6px; }
 
-/* calculator: one elevated sheet, no hard frame; maturities are stones, the selected one is the keystone */
+/* calculator: one elevated sheet, no hard frame; maturities are points on the curve, the selected one is filled */
 .bd-book { margin-top: 20px; border-radius: 22px; background: var(--paper); padding: 22px 22px 20px; box-shadow: var(--bd-shadow); outline: 1px solid color-mix(in srgb, var(--frame) 55%, transparent); outline-offset: -1px; }
 .bd-mat { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 18px; }
-.bd-mat-b { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--frame); border-top: 3px solid var(--bdg); border-radius: 4px 4px 12px 12px; background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 11px 12px 10px 14px; cursor: pointer; text-align: left; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.bd-mat-b { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--frame); border-bottom: 3px solid var(--bdg); border-radius: 12px 12px 4px 4px; background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 11px 12px 10px 14px; cursor: pointer; text-align: left; transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .bd-mat-b span { font-size: 9px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .bd-mat-b .bd-mat-x { font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--bdg); font-variant-numeric: tabular-nums; margin-bottom: 3px; }
 .bd-mat-b:hover { border-color: var(--bdg-line); background: var(--bdg-soft); }
-.bd-mat-b.on { border-color: var(--bdg); border-top-color: var(--bdg-hi); background: var(--bdg); color: var(--bdg-ink); }
+.bd-mat-b.on { border-color: var(--bdg); border-bottom-color: var(--bdg-hi); background: var(--bdg); color: var(--bdg-ink); }
 .bd-mat-b.on span, .bd-mat-b.on .bd-mat-x { color: var(--bdg-ink); }
 .bd-mat-b.on span { opacity: .85; }
 .bd-calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -105,12 +105,12 @@ body { font-family: var(--font-mono); }
 .bd-payout-note { max-width: 30ch; font-size: 10px; line-height: 1.5; color: var(--muted); text-align: right; }
 .bd-fine { margin-top: 14px; font-size: 10px; color: var(--muted); line-height: 1.6; }
 
-/* the maturity arch: each maturity is a stone with a keystone-shaped weight stub */
+/* the yield curve: each maturity is a row with a sloped weight stub */
 .bd-coupons { margin-top: 20px; display: grid; gap: 10px; }
 .bd-coupon { display: grid; grid-template-columns: 96px 1.1fr .9fr 1.8fr; align-items: center; gap: 14px; border-radius: 14px; background: var(--paper); box-shadow: var(--bd-shadow); outline: 1px solid color-mix(in srgb, var(--frame) 55%, transparent); outline-offset: -1px; padding-right: 18px; overflow: hidden; }
 .bd-cp-stub { position: relative; display: flex; flex-direction: column; justify-content: center; align-self: stretch; padding: 14px 12px 14px 16px; background: var(--bdg-soft); }
 .bd-cp-stub::after { content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 2px; background: var(--bdg); }
-.bd-cp-stub::before { content: ""; position: absolute; left: 4px; top: 50%; width: 6px; height: 16px; transform: translateY(-50%); background: var(--bdg); clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); opacity: .9; }
+.bd-cp-stub::before { content: ""; position: absolute; left: 4px; top: 50%; width: 8px; height: 12px; transform: translateY(-50%); background: var(--bdg); clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity: .9; }
 .bd-cp-stub b { font-size: 17px; font-weight: 800; color: var(--bdg); font-variant-numeric: tabular-nums; line-height: 1; }
 .bd-cp-stub i { font-style: normal; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
 .bd-cp-name { font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -141,7 +141,7 @@ body { font-family: var(--font-mono); }
 .bd-soon { color: var(--muted); }
 
 .bd-footer { position: relative; margin-top: 96px; padding: 36px 0 8px; border-top: 1px solid var(--bdg-line); }
-.bd-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bd-course) 0 0 / auto 2px no-repeat, var(--bd-course) 6px 3px / auto 2px no-repeat; opacity: .7; pointer-events: none; }
+.bd-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--bd-slope); clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity: .85; pointer-events: none; }
 
 @media (max-width: 720px) {
   .bd-shell { padding: 0 14px 32px; }
