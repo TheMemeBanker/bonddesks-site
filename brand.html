@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOND Desks — brand kit</title>
+<meta name="description" content="The BOND Desks mark, lockups, colours and type.">
+<link rel="icon" type="image/svg+xml" href="./favicon-bd.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-bd-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-bd.png">
+<meta name="theme-color" content="#0e0e0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="./bond.css">
+<script>try{var t=localStorage.getItem("bond-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0; border: 2px solid var(--ink); margin-top: 30px; }
+.kit-cell { padding: 34px 28px 22px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.kit-cell + .kit-cell { border-left: 2px solid var(--ink); }
+.kit-cell img { display: block; width: 100%; height: auto; }
+.kit-cell.bone { background: #efeadf; color: #121210; } .kit-cell.ink { background: #0e0e0d; color: #ece7da; }
+.kit-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-dl a { font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 6px 11px; border: 1.5px solid currentColor; border-radius: 999px; }
+.kit-marks { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+.kit-marks img { width: auto; }
+.sw { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border: 2px solid var(--ink); margin-top: 30px; }
+.sw div { padding: 90px 16px 16px; font-family: var(--f-mono); font-size: 11px; line-height: 1.5; }
+.sw div + div { border-left: 2px solid var(--ink); }
+.sw b { display: block; font-family: var(--f-disp); font-stretch: 112%; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+.ty { margin-top: 30px; border-top: 2px solid var(--ink); }
+.ty > div { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.ty .a { font-stretch: 125%; font-weight: 850; font-size: clamp(34px, 5vw, 64px); letter-spacing: -.03em; line-height: 1; }
+.ty .b { font-size: 17px; line-height: 1.6; max-width: 60ch; }
+.ty .c { font-family: var(--f-mono); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.rules { list-style: none; margin-top: 30px; border-top: 2px solid var(--ink); }
+.rules li { display: grid; grid-template-columns: 60px minmax(0,1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--muted); }
+.rules li b { color: var(--ink); font-weight: 650; }
+.rules span { font-family: var(--f-mono); font-weight: 800; color: var(--ink); }
+@media (max-width: 720px) {
+  .kit-grid { grid-template-columns: 1fr; } .kit-cell + .kit-cell { border-left: 0; border-top: 2px solid var(--ink); }
+  .sw { grid-template-columns: repeat(2, minmax(0,1fr)); } .sw div { padding-top: 60px; border-top: 2px solid var(--ink); } .sw div:nth-child(-n+2) { border-top: 0; } .sw div:nth-child(odd) { border-left: 0; }
+  .ty > div { grid-template-columns: 1fr; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="bd" viewBox="0 0 64 64"><rect x="4" y="4" width="11" height="56" fill="currentColor"/><rect x="49" y="4" width="11" height="56" fill="currentColor"/><circle cx="32" cy="40" r="15" fill="none" stroke="currentColor" stroke-width="10"/><circle class="bd-coin" cx="32" cy="40" r="5.5"/></symbol>
+</svg>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a href="./" class="lockup" aria-label="BOND Desks home">
+      <svg class="mark" aria-hidden="true" focusable="false"><use href="#bd"/></svg>
+      <span class="lockup-t"><span class="lockup-w">BOND DESKS</span><span class="lockup-s">Brand kit</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#mark">Mark</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#rules">Rules</a></nav>
+    <button id="themeBtn" class="iconbtn" type="button" aria-label="Toggle theme"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+    <a href="./" class="cta">Back to the desk</a>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" style="grid-template-columns:1fr">
+    <div class="hero-copy">
+      <p class="serial"><span>BK-00</span>Brand kit</p>
+      <h1 class="h1">Two letters.<br>One bowl.<br><span class="h1-out">One coupon.</span></h1>
+      <p class="lede">The mark is a <b>b</b> and a <b>d</b> that share a single bowl, the way a bond binds two parties to one instrument. The $OTC coin sits in the middle, held by both. Ink and bone everywhere; green only ever means money.</p>
+    </div>
+  </section>
+
+  <section id="mark" class="sec wrap">
+    <div class="sec-hd"><p class="serial"><span>BK-01</span>Mark &amp; lockup</p><h2 class="h2">The mark.</h2><p class="sec-sub">Use the lockup wherever there's room, the mark alone where there isn't. Keep clear space of one stem width (11/64 of the mark) on every side.</p></div>
+    <div class="kit-grid">
+      <div class="kit-cell bone"><img src="./lockup-bd-light.png" alt="BOND Desks lockup on bone" width="1200" height="400"><div class="kit-dl"><a href="./lockup-bd-light.png" download>Lockup PNG</a><a href="./logo-bd.svg" download>Mark SVG</a><a href="./logo-bd.png" download>Mark PNG</a></div></div>
+      <div class="kit-cell ink"><img src="./lockup-bd-dark.png" alt="BOND Desks lockup on ink" width="1200" height="400"><div class="kit-dl"><a href="./lockup-bd-dark.png" download>Lockup PNG</a><a href="./logo-bd-light-on-dark.svg" download>Mark SVG</a></div></div>
+    </div>
+    <div class="kit-grid" style="border-top:0;margin-top:0">
+      <div class="kit-cell"><span class="lab">App icon &amp; favicon</span><div class="kit-marks"><img src="./apple-touch-bd.png" alt="App icon" width="90" height="90"><img src="./favicon-bd-64.png" alt="Favicon 64" width="64" height="64"><img src="./favicon-bd-32.png" alt="Favicon 32" width="32" height="32"></div><div class="kit-dl"><a href="./favicon-bd.svg" download>Favicon SVG</a><a href="./apple-touch-bd.png" download>App icon PNG</a></div></div>
+      <div class="kit-cell"><span class="lab">Social card</span><img src="./og-bd.png" alt="Social card" width="1200" height="630"><div class="kit-dl"><a href="./og-bd.png" download>OG PNG</a></div></div>
+    </div>
+  </section>
+
+  <section id="colour" class="sec wrap">
+    <div class="sec-hd"><p class="serial"><span>BK-02</span>Colour</p><h2 class="h2">Ink, bone,<br>and money.</h2><p class="sec-sub">Monochrome by rule. The two greens are reserved for $OTC: the coin, figures paid out, live data. Never use green for decoration.</p></div>
+    <div class="sw">
+      <div style="background:#121210;color:#ece7da"><b>Ink</b>#121210<br>text · rules · mark</div>
+      <div style="background:#efeadf;color:#121210"><b>Bone</b>#EFEADF<br>paper (light)</div>
+      <div style="background:#0e0e0d;color:#ece7da"><b>Night</b>#0E0E0D<br>paper (dark)</div>
+      <div style="background:#0b7a47;color:#efeadf"><b>Coupon green</b>#0B7A47<br>$OTC on bone</div>
+      <div style="background:#45e09a;color:#121210"><b>Live green</b>#45E09A<br>$OTC on ink</div>
+    </div>
+  </section>
+
+  <section id="type" class="sec wrap">
+    <div class="sec-hd"><p class="serial"><span>BK-03</span>Type</p><h2 class="h2">Wide display,<br>tight figures.</h2><p class="sec-sub">Archivo at full width (125) for the wordmark and headlines, normal width for text. JetBrains Mono for every figure, label and address, always tabular.</p></div>
+    <div class="ty">
+      <div><span class="lab">Archivo 850 · wdth 125</span><span class="a">BOND DESKS</span></div>
+      <div><span class="lab">Archivo 400 · wdth 100</span><span class="b">A bond pays a coupon. So does this desk. Fifty-two weekly coupons from one fixed, public pool.</span></div>
+      <div><span class="lab">JetBrains Mono 800</span><span class="c">961,538 $OTC / week</span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="sec wrap">
+    <div class="sec-hd"><p class="serial"><span>BK-04</span>Rules</p><h2 class="h2">Keep it<br>on the desk.</h2></div>
+    <ol class="rules">
+      <li><span>01</span><div><b>Don't recolour the mark.</b> Ink on bone, bone on ink. The coin is the only green.</div></li>
+      <li><span>02</span><div><b>Don't separate the b and d.</b> The shared bowl is the idea.</div></li>
+      <li><span>03</span><div><b>Serial every section.</b> BD-00, BD-01… set in mono on an ink tab.</div></li>
+      <li><span>04</span><div><b>Rules are 2px ink.</b> Hairlines inside a section, heavy rules between them.</div></li>
+      <li><span>05</span><div><b>Figures are computed.</b> Never hardcode a live number; read it from chain.</div></li>
+    </ol>
+  </section>
+</main>
+<footer class="ft"><div class="wrap"><div class="ft-word" aria-hidden="true">BOND DESKS</div><p class="ft-fine">BOND Desks brand kit · <a href="./" style="color:inherit">bonddesks.cash</a></p></div></footer>
+<script>
+document.getElementById("themeBtn").addEventListener("click",function(){var c=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",c);try{localStorage.setItem("bond-theme",c)}catch(e){}});
+function fitWord(){var el=document.querySelector(".ft-word");el.style.fontSize="";var ps=getComputedStyle(el.parentElement),w=el.parentElement.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight),s=el.scrollWidth;if(s>0)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*w/s*.995)+"px"}
+addEventListener("resize",fitWord);if(document.fonts)document.fonts.ready.then(fitWord);fitWord();
+</script>
+</body>
+</html>
